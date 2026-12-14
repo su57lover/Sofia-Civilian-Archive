@@ -171,6 +171,64 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:720px){.front-layout{grid-template-columns:1fr 1fr}.front-photo{min-height:175px}.front-briefs{grid-column:1/-1;border-left:0;border-top:1px solid #b7a37e;padding:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.front-briefs>b,.front-briefs small{grid-column:1/-1}.front-briefs p{font-size:11px}}
 @media(max-width:460px){.front-layout{grid-template-columns:1fr}.front-photo{min-height:190px}.front-briefs{grid-template-columns:1fr}.front-mast span{font-size:9px}}
 @media print{.news-front{display:none}}
+
+/* 1930s newspaper redesign + authentic archival photographs */
+body{background:#756a56;background-image:radial-gradient(ellipse at 50% 0%,#a99a7b 0,transparent 62%),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 6px);color:#211c16}
+header{max-width:1160px;margin:22px auto 0;padding:25px 24px 18px;background:#f3e8d1;border:1px solid #34291e;border-top:9px solid #34291e;border-bottom:7px double #34291e;box-shadow:0 8px 22px #21180f55}
+header:after{top:18px;right:clamp(12px,4vw,52px);font-size:9px}
+header .kicker{font-size:10px;letter-spacing:.28em;color:#5b4a35}
+header h1{font:900 clamp(38px,8vw,70px)/1.05 Georgia,'Nanum Myeongjo',serif;letter-spacing:.015em;color:#211a13;margin:12px 0 8px;text-shadow:none}
+header p{color:#514332}
+header p:last-child{font:700 11px Georgia,serif;letter-spacing:.16em}
+.languagebar,.mast-meta{max-width:1160px;margin-left:auto;margin-right:auto;background:#e8dcc1;padding-left:20px;padding-right:20px}
+.mast-meta{border-top:1px solid #9c8966;border-bottom:4px double #4b3b29;background:#e8dcc1}
+.wrap{max-width:1160px;margin:0 auto 25px;padding:22px 26px 34px;background:#f0e5ce;border-left:1px solid #4a3b2b;border-right:1px solid #4a3b2b;box-shadow:0 10px 28px #21180f55}
+.intro-desk{grid-template-columns:1.55fr .7fr;gap:0;margin-bottom:18px;border-bottom:1px solid #8d7959}
+.intro-main,.desk-note{background:transparent;border:0;box-shadow:none;padding:10px 16px 14px 4px}
+.intro-main:before,.desk-note:before{display:none}
+.intro-main h2{font:700 21px Georgia,'Nanum Myeongjo',serif;text-transform:uppercase;letter-spacing:.035em}
+.desk-note{border-left:1px solid #a18d6b;padding-left:18px}
+.notice{background:#e9ddc3;border:1px solid #9c8966;border-left:5px solid #873a2d;box-shadow:none}
+.news-front{margin:16px 0 24px;padding:14px 13px 18px;background:#f7efdE;border:0;border-top:7px solid #2c241b;border-bottom:5px double #2c241b;box-shadow:none}
+.news-front:before{display:none}
+.front-mast{border-top:1px solid #554632;border-bottom:5px double #30261c;padding:9px 5px 12px;margin-bottom:14px}
+.front-mast b{font:900 clamp(27px,5vw,48px)/1 Georgia,serif;letter-spacing:.025em}
+.front-mast span{font:700 9px Georgia,serif;letter-spacing:.13em}
+.front-layout{grid-template-columns:1.25fr 1.1fr .62fr;gap:17px}
+.front-photo,.news-thumb{background-color:#b5aa92!important;background-size:cover!important;background-position:center!important;filter:grayscale(1) sepia(.12) contrast(1.12);border:4px solid #e8ddc6;outline:1px solid #66573f;box-shadow:0 2px 4px #20170f55}
+.front-photo{min-height:255px}
+.front-photo:before,.front-photo:after,.news-thumb:before,.news-thumb:after{display:none!important}
+.front-photo span,.modal-photo span{background:#211a13b8;padding:5px 7px;letter-spacing:.1em}
+.front-lead h2{font:900 clamp(24px,3.4vw,37px)/1.12 Georgia,'Nanum Myeongjo',serif;letter-spacing:-.025em;border-bottom:3px double #4a3a29;padding-bottom:11px}
+.front-lead p{font:14px/1.7 Georgia,'Nanum Myeongjo',serif;color:#3e3428}
+.front-briefs{border-left:1px solid #8e7b5a}
+#frontOpen{font:700 10px Georgia,serif;letter-spacing:.1em;border:1px solid #3b3023;background:#3b3023}
+.toolbar{background:#e5d8bb;border:1px solid #9a8764;box-shadow:none;padding:10px 12px}
+.tabs button,.search{background:#f5ecd8;border-color:#8e7b5b}
+.tabs button.active{background:#3a2d20;color:#f5ecd8}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px double #453726;border-bottom:3px double #453726}
+.paper{background:transparent;border:0;border-right:1px solid #c3b18d;border-bottom:1px solid #c3b18d;box-shadow:none;padding:16px 17px 18px;min-height:240px}
+.paper:nth-child(3n){border-right:0}
+.paper:before{display:none}
+.paper:hover{transform:none;background:#e9ddc4}
+.paper h2{font:800 21px/1.22 Georgia,'Nanum Myeongjo',serif;color:#251d15;margin:10px 0}
+.paper p{font:13px/1.65 Georgia,'Nanum Myeongjo',serif}
+.news-thumb{height:128px;margin:0 0 13px;border-width:3px}
+.news-thumb.art-sofia,.modal-photo.art-sofia{background-image:linear-gradient(0deg,#17120d55,transparent 45%),url('https://upload.wikimedia.org/wikipedia/commons/6/6e/Hotel_Macedonia%2C_Sofia%2C_1930s.jpg')!important}
+.news-thumb.art-rail,.modal-photo.art-rail{background-image:linear-gradient(0deg,#17120d55,transparent 45%),url('https://upload.wikimedia.org/wikipedia/commons/d/df/BASA-746K-1-84-13_central_Sofia_from_the_air_1930s.jpg')!important}
+.news-thumb.art-market,.modal-photo.art-market{background-image:linear-gradient(0deg,#17120d55,transparent 45%),url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sztefan_Sztambolov_k%C3%B6r%C3%BAt%2C_N%C5%91i_piac_%28Zsenszki_pazar%29._Fortepan_28666.jpg/1280px-Sztefan_Sztambolov_k%C3%B6r%C3%BAt%2C_N%C5%91i_piac_%28Zsenszki_pazar%29._Fortepan_28666.jpg')!important}
+.front-photo.art-sofia{background-image:linear-gradient(0deg,#17120d55,transparent 45%),url('https://upload.wikimedia.org/wikipedia/commons/3/3f/Macedonia_Bookstore%2C_Sofia_1930s.jpg')!important}
+.sheet{max-width:860px;background:#f4ead4;border:8px double #9b8763;box-shadow:0 15px 55px #000b}
+.sheet h2{font:900 clamp(28px,5vw,42px)/1.12 Georgia,'Nanum Myeongjo',serif;border-bottom:4px double #403222;padding:8px 0 13px}
+.sheet .body{font:15px/1.85 Georgia,'Nanum Myeongjo',serif;column-count:2;column-gap:30px;column-rule:1px solid #c6b591}
+.modal-photo{height:270px;background-size:cover!important;background-position:center!important;filter:grayscale(1) sepia(.12) contrast(1.1);border:5px solid #e3d5b8;outline:1px solid #766347}
+.photo-credits{max-width:1160px;margin:0 auto 24px;padding:13px 22px;background:#e5d8bc;border:1px solid #95805d;color:#514431;font:11px/1.7 Georgia,'Nanum Myeongjo',serif}
+.photo-credits a{color:#71382d;text-decoration:underline}
+footer{max-width:1160px;margin:0 auto 20px;background:#e5d8bc;border:1px solid #95805d;padding:20px;color:#514431}
+@media(max-width:760px){header{margin:10px 10px 0;padding:24px 14px 16px}header:after{position:static;display:inline-block;margin-top:8px}.wrap{margin:0 10px;padding:16px 13px 24px}.front-layout{grid-template-columns:1fr 1fr}.front-briefs{grid-column:1/-1;border-left:0;border-top:1px solid #9a8764;padding:10px 0 0}.front-photo{min-height:185px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paper:nth-child(3n){border-right:1px solid #c3b18d}.paper:nth-child(2n){border-right:0}.sheet .body{column-count:1}.photo-credits,footer{margin-left:10px;margin-right:10px}}
+@media(max-width:480px){.front-layout{grid-template-columns:1fr}.front-photo{min-height:190px}.front-briefs{grid-column:auto}.grid{grid-template-columns:1fr}.paper,.paper:nth-child(3n),.paper:nth-child(2n){border-right:0}.paper{min-height:0}.news-thumb{height:155px}.modal-photo{height:190px}}
+@media print{body{background:white}.wrap,header,.news-front{box-shadow:none}.photo-credits{display:block}.sheet .body{column-count:2}}
+
 </style>
 </head>
 <body>
@@ -183,12 +241,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <aside class="desk-note"><strong id="guideTitle">오늘의 열람 안내 · ЧИТАЛНЯ</strong><p id="guideText">신문과 잡지는 발행일과 종류에 따라 분류되어 있습니다. 종이 묶음에서 한 장을 꺼내듯 자료를 선택해 보세요. 검색창으로 문서명과 내용을 찾을 수 있습니다.</p></aside>
 </section>
 <div class="notice" id="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
-<section class="news-front" id="newsFront"><div class="front-mast"><b>СОФИЙСКИ ВЕСТИ</b><span id="frontEdition">WORLD NEWS · SOFIA EDITION</span><span id="frontDate">18 MARCH 1936</span></div><div class="front-layout"><div class="front-photo art-sofia" role="img" aria-label="Vintage monochrome newspaper photograph illustration"><span id="frontPhotoCaption">СОФИЯ · ПРОЛЕТ 1936</span></div><div class="front-lead"><div class="front-kicker" id="frontKicker">SPECIAL REPORT · SOFIA</div><h2 id="frontTitle">Sofia Spring Fair Opens Today</h2><p id="frontDesc">Residents and merchants gather as the capital welcomes its spring fair.</p><button id="frontOpen" type="button">READ FULL STORY →</button></div><aside class="front-briefs"><b id="briefHeading">IN THIS EDITION</b><p id="briefOne">Rail freight improvements under review</p><p id="briefTwo">Central Market watches spring prices</p><small id="frontDisclaimer">FICTIONAL KAISERREICH EDITION</small></aside></div></section><section class="stats" id="stats" aria-live="polite"></section>
+<section class="news-front" id="newsFront"><div class="front-mast"><b>СОФИЙСКИ ВЕСТИ</b><span id="frontEdition">WORLD NEWS · SOFIA EDITION</span><span id="frontDate">18 MARCH 1936</span></div><div class="front-layout"><div class="front-photo art-sofia" role="img" aria-label="1930년대 소피아의 실제 기록 사진"><span id="frontPhotoCaption">СОФИЯ · ПРОЛЕТ 1936</span></div><div class="front-lead"><div class="front-kicker" id="frontKicker">SPECIAL REPORT · SOFIA</div><h2 id="frontTitle">Sofia Spring Fair Opens Today</h2><p id="frontDesc">Residents and merchants gather as the capital welcomes its spring fair.</p><button id="frontOpen" type="button">READ FULL STORY →</button></div><aside class="front-briefs"><b id="briefHeading">IN THIS EDITION</b><p id="briefOne">Rail freight improvements under review</p><p id="briefTwo">Central Market watches spring prices</p><small id="frontDisclaimer">FICTIONAL KAISERREICH EDITION</small></aside></div></section><section class="stats" id="stats" aria-live="polite"></section>
 <div class="toolbar"><div class="tabs" id="tabs">
 <button class="active" data-cat="all">전체</button><button data-cat="신문">신문</button><button data-cat="잡지">잡지</button><button data-cat="공고">공고</button><button data-cat="생활">생활 기록</button>
 </div><input class="search" id="search" placeholder="문서 검색..." aria-label="문서 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></select></div>
 <div class="grid" id="grid"></div>
 </main>
+<div class="photo-credits"><b>사진 자료 및 출처</b><br>
+Macedonia Bookstore, Sofia 1930s — digital archives, author unknown, Public Domain Mark 1.0 · <a href="https://commons.wikimedia.org/wiki/File:Macedonia_Bookstore,_Sofia_1930s.jpg" target="_blank" rel="noopener">Wikimedia Commons</a><br>
+Hotel Macedonia, Sofia, 1930s — digital archives, author unknown, Public Domain Mark 1.0 · <a href="https://commons.wikimedia.org/wiki/File:Hotel_Macedonia,_Sofia,_1930s.jpg" target="_blank" rel="noopener">Wikimedia Commons</a><br>
+Central Sofia aerial photograph, 1927–1934 — Bulgarian Archives State Agency, Fonds 746K / Inventory 1 / Unit 84 / Sheet 13, public domain · <a href="https://commons.wikimedia.org/wiki/File:BASA-746K-1-84-13_central_Sofia_from_the_air_1930s.jpg" target="_blank" rel="noopener">Wikimedia Commons</a><br>
+Sztefan Sztambolov Boulevard market, 1935 — FOTO: FORTEPAN / MZSL / Ofner Károly, CC BY-SA 3.0; image shown in grayscale/sepia crop · <a href="https://commons.wikimedia.org/wiki/File:Sztefan_Sztambolov_k%C3%B6r%C3%BAt,_N%C5%91i_piac_(Zsenszki_pazar)._Fortepan_28666.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">License</a>
+</div>
 <footer>СОФИЯ · ГРАЖДАНСКИ ЖИВОТ · 1936<br><span id="footerText">소피아의 평범한 하루를 모아 둔 시민 기록실</span></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><article class="sheet"><div class="doc-actions"><button class="print" id="print">인쇄</button><button class="close" id="close">닫기 ✕</button></div><div class="news-photo modal-photo art-sofia" id="modalPhoto" hidden><span id="modalPhotoCaption">SOFIA · SPRING 1936</span></div><div class="type" id="mtype"></div><h2 id="mtitle"></h2><div class="date" id="mdate"></div><div class="body" id="mbody"></div></article></div>
 <script>
