@@ -64,15 +64,72 @@ footer{color:#e5d8b9;text-shadow:0 1px #302719;line-height:2}
 .sheet.unfolded{opacity:1;transform:rotateX(0) scaleY(1);clip-path:inset(0 0 0 0 round 2px)}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}.paper{transition:none}}
 
+/* Newspaper and magazine archive: layered paper stock, folded corners, and real-looking edges */
+.paper{
+  border:1px solid #aa9874;
+  border-right:3px solid #c8b894;
+  border-bottom:4px solid #b9a680;
+  box-shadow:
+    1px 1px 0 #e8dcc0,
+    2px 3px 0 #b5a27d,
+    4px 5px 0 #e1d2b1,
+    5px 7px 0 #9e8a66,
+    7px 10px 16px #241b1038,
+    inset 0 0 18px #8b76551a;
+  background-image:
+    linear-gradient(135deg,transparent 0 19px,#d1bf9b 19.5px,#f8efd9 22px,transparent 23px),
+    repeating-linear-gradient(0deg,transparent 0 3px,#b8a47e12 4px),
+    linear-gradient(90deg,#d8c7a3 0 1px,transparent 1px);
+  background-size:26px 26px,100% 100%,7px 7px;
+  background-position:top right,0 0,0 0;
+  background-repeat:no-repeat,repeat,repeat;
+}
+.paper:nth-child(3n+1){transform:rotate(-.35deg)}
+.paper:nth-child(3n+2){transform:rotate(.25deg)}
+.paper:nth-child(3n){transform:rotate(-.12deg)}
+.paper:before{
+  inset:7px;
+  border:1px solid #d4c4a1;
+  box-shadow:inset 0 0 0 2px #f8efd633;
+}
+.paper:after{
+  content:"";
+  position:absolute;top:0;right:0;
+  width:27px;height:27px;
+  background:linear-gradient(225deg,#f8efd9 0 47%,#b7a27d 49%,#d6c49f 54%,#e8dcc2 100%);
+  clip-path:polygon(0 0,100% 100%,100% 0);
+  border:0;
+  box-shadow:-3px 3px 5px #382b1b30;
+  filter:drop-shadow(-1px 2px 1px #4a392322);
+}
+.paper:hover{
+  transform:translateY(-5px) rotate(0deg);
+  border-right-color:#b39e76;
+  box-shadow:
+    1px 1px 0 #e8dcc0,
+    2px 3px 0 #b5a27d,
+    4px 5px 0 #e1d2b1,
+    5px 7px 0 #9e8a66,
+    8px 13px 20px #241b1045,
+    inset 0 0 18px #8b76551a;
+}
+.paper:active{transform:translateY(2px) scale(.985);box-shadow:2px 3px 0 #9e8a66,0 4px 8px #241b1030}
+.intro-main h2{letter-spacing:.04em}
+@media(max-width:650px){
+ .paper:nth-child(n){transform:none}
+ .paper:hover{transform:translateY(-3px)}
+}
+
+
 </style>
 </head>
 <body>
-<header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p>소피아 시민 기록 보관소</p><p>신문 · 잡지 · 공고 · 생활 기록</p></header>
+<header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p>소피아 시민 기록 보관소</p><p>신문 · 잡지 자료실 · 시민 인쇄물 보존실</p></header>
 <div class="mast-meta"><span>1936년 3월 18일 · 수요일</span><span>수도 소피아 · 시민 열람실</span><span>오후의 기록 · 제03호</span></div>
 <main class="wrap">
 <section class="intro-desk">
-<div class="intro-main"><h2>시민 기록 열람실</h2><p>신문 한 장, 오래된 편지 한 통에도 도시의 하루가 남아 있습니다. 아래 서류철을 선택하면 당시 소피아 시민들이 접했을 법한 인쇄물과 생활 기록을 열람할 수 있습니다.</p></div>
-<aside class="desk-note"><strong>오늘의 열람 안내 · ЧИТАЛНЯ</strong><p>자료는 종류별로 분류되어 있습니다. 제목을 누르면 원문을 펼쳐 볼 수 있으며, 검색창에서 문서명과 내용을 찾을 수 있습니다.</p></aside>
+<div class="intro-main"><h2>신문·잡지 자료 보관실</h2><p>소피아 시민들이 읽었을 법한 신문과 잡지, 거리의 공고와 생활 인쇄물을 모아 둔 자료실입니다. 종이 자료를 골라 펼치듯 제목을 누르면 보관된 지면을 열람할 수 있습니다.</p></div>
+<aside class="desk-note"><strong>오늘의 열람 안내 · ЧИТАЛНЯ</strong><p>신문과 잡지는 발행일과 종류에 따라 분류되어 있습니다. 종이 묶음에서 한 장을 꺼내듯 자료를 선택해 보세요. 검색창으로 문서명과 내용을 찾을 수 있습니다.</p></aside>
 </section>
 <div class="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
 <div class="toolbar"><div class="tabs" id="tabs">
