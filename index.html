@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Софийски архив — 소피아 시민 기록 보관소</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap');
+:root{--paper:#eee2c5;--ink:#342b20;--muted:#796c58;--red:#8d3028;--line:#b9a987}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#b7a88b;font-family:'Gowun Batang',serif}
+header{padding:34px 18px 25px;text-align:center;background:linear-gradient(#e9ddbfed,#e9ddbfed),repeating-linear-gradient(0deg,#0000 0 3px,#8b795322 4px);border-bottom:5px double var(--ink)}
+.kicker{letter-spacing:.22em;font-size:12px;color:var(--red)}h1{font-family:'Nanum Myeongjo',serif;font-size:clamp(27px,6vw,46px);margin:10px 0 5px}header p{margin:5px;color:var(--muted)}
+.wrap{max-width:1100px;margin:24px auto;padding:0 15px}.notice{border:1px solid var(--line);padding:12px 16px;background:#f5ebd5;margin-bottom:18px;font-size:13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:18px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,.search{font:inherit;border:1px solid var(--line);background:#e9ddc3;color:var(--ink);padding:9px 12px}.tabs button.active{background:var(--ink);color:var(--paper)}.search{margin-left:auto;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.paper{position:relative;text-align:left;padding:18px;background:#f3e9d2;border:1px solid #c7b794;box-shadow:2px 3px 7px #3c2c1d25;cursor:pointer;min-height:180px;color:var(--ink);font:inherit;transition:transform .15s}.paper:hover{transform:translateY(-3px)}.paper:before{content:"";position:absolute;inset:5px;border:1px solid #d5c7a8;pointer-events:none}.type{font-size:11px;color:var(--red);letter-spacing:.12em}.paper h2{font:700 20px 'Nanum Myeongjo',serif;margin:12px 0 8px}.paper p{font-size:13px;line-height:1.65;color:#665a48}.date{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:14px}
+footer{text-align:center;padding:30px 10px;color:#4d4131;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#17130fd9;z-index:5;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.sheet{max-width:720px;width:100%;background:#f3e9d2;padding:clamp(22px,5vw,42px);border:7px double #b6a27d;box-shadow:0 12px 45px #0008;max-height:90vh;overflow:auto}.sheet h2{font:800 27px 'Nanum Myeongjo',serif;margin:12px 0}.sheet .body{white-space:pre-line;line-height:2;font-size:15px;margin-top:20px}.close{float:right;border:1px solid var(--line);background:transparent;padding:7px 12px;font:inherit;cursor:pointer}
+@media(max-width:550px){.search{margin-left:0;width:100%}.toolbar{align-items:stretch}.tabs{width:100%}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p>소피아 시민 기록 보관소</p><p>신문 · 잡지 · 공고 · 생활 기록</p></header>
+<main class="wrap">
+<div class="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
+<div class="toolbar"><div class="tabs" id="tabs">
+<button class="active" data-cat="all">전체</button><button data-cat="신문">신문</button><button data-cat="잡지">잡지</button><button data-cat="공고">공고</button><button data-cat="생활">생활 기록</button>
+</div><input class="search" id="search" placeholder="문서 검색..." aria-label="문서 검색"></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>СОФИЯ · ГРАЖДАНСКИ ЖИВОТ · 1936<br>소피아의 평범한 하루를 모아 둔 시민 기록실</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><article class="sheet"><button class="close" id="close">닫기 ✕</button><div class="type" id="mtype"></div><h2 id="mtitle"></h2><div class="date" id="mdate"></div><div class="body" id="mbody"></div></article></div>
+<script>
+const docs=[
+{cat:'신문',title:'소피아 조간신문',date:'1936년 3월 18일 · 제42호',desc:'수도 정계 소식과 왕실 관련 단신, 시장 물가를 정리한 아침 신문.',body:'소피아 조간신문\n1936년 3월 18일 · 수요일\n\n수도 소피아의 아침은 흐린 하늘 아래 시작되었다. 도심 상점들은 평소와 같이 문을 열었으며, 중앙 시장에는 이른 시간부터 시민들의 발길이 이어졌다.\n\n[국내 소식]\n정부는 물가 안정과 철도 운송 개선을 둘러싼 논의를 계속하고 있다. 관련 부처는 시민 생활에 직접 영향을 주는 생필품 유통 상황을 주시하겠다고 밝혔다.\n\n[소피아 소식]\n오후부터 약한 비가 내릴 것으로 예상된다. 시민들은 외출 시 우산과 겉옷을 준비하는 편이 좋겠다.\n\n[생활 안내]\n시내 서점과 잡화점은 통상 영업시간에 맞춰 문을 연다.'},
+{cat:'신문',title:'발칸 주변국 소식',date:'1936년 3월 17일 · 해외면',desc:'발칸 지역의 외교 동향과 교역 소식을 전하는 짧은 국제면.',body:'발칸 주변국 소식\n1936년 3월 17일\n\n발칸 각국에서는 교역과 국경 통행 문제를 둘러싼 실무 협의가 이어지고 있다. 상인들은 철도 운임과 통관 절차의 변화에 촉각을 곤두세우고 있다.\n\n소피아의 외교가에서는 주변국과의 안정적인 경제 교류가 국내 시장에도 도움이 될 것이라는 관측이 나온다. 다만 구체적인 합의가 발표된 것은 아니다.'},
+{cat:'잡지',title:'가정과 생활 · 봄호',date:'1936년 3월호',desc:'봄철 집안 정리, 수선과 절약 살림법을 소개하는 가정 잡지.',body:'가정과 생활 · 1936년 봄호\n\n[봄맞이 작은 정리]\n겨울옷을 정리하기 전에는 먼저 먼지를 털고 통풍이 잘되는 곳에 잠시 걸어 두자. 단추와 옷자락을 살펴 작은 수선을 미리 해 두면 오래 입을 수 있다.\n\n[절약 살림]\n시장에 가기 전 필요한 물품을 적어 두면 충동적인 지출을 줄이는 데 도움이 된다. 제철 채소를 활용한 수프는 간단하면서도 든든한 식사가 된다.'},
+{cat:'잡지',title:'문학 살롱',date:'1936년 봄 · 문예란',desc:'시와 단편소설, 서점과 도서관 소식을 담은 문예 소식지.',body:'문학 살롱 · 봄의 문예란\n\n책장을 넘기는 일은 낯선 도시를 여행하는 일과 닮았다. 한 권의 책은 방 안에 앉은 독자에게도 먼 곳의 풍경과 사람들을 데려온다.\n\n이번 호는 소피아의 작은 서점과 독서 모임을 소개한다. 독자 투고란은 다음 달 첫째 주까지 열려 있다.'},
+{cat:'공고',title:'중앙 시장 물가표',date:'1936년 3월 18일 · 오전 게시',desc:'시민들이 참고할 수 있도록 게시된 가상의 시장 물가 안내.',body:'소피아 중앙 시장 · 물가 안내\n1936년 3월 18일\n\n빵 한 덩이 ........  가격은 상점별 확인\n감자 ................ 계절과 공급량에 따라 변동\n양파 ................ 계절과 공급량에 따라 변동\n우유 ................ 판매처별 확인\n달걀 ................ 수량 및 크기에 따라 변동\n\n※ 본 표는 분위기 연출을 위한 창작 안내문이며 실제 당시 가격을 재현한 자료가 아닙니다.'},
+{cat:'공고',title:'국철 운행 안내',date:'1936년 봄 · 안내 게시물',desc:'소피아역 이용객을 위한 가상의 철도 안내문.',body:'불가리아 국철 · 이용 안내\n1936년 봄\n\n소피아역을 이용하는 승객은 출발 전 역 게시판에서 열차 운행 변경 여부를 확인하기 바란다. 승차권은 역 창구에서 구입할 수 있으며, 수하물은 안내된 규정에 따라 맡길 수 있다.\n\n※ 실제 시간표가 아닌 세계관용 창작 문서입니다.'},
+{cat:'공고',title:'구인 및 상점 광고',date:'1936년 3월 18일 · 생활 광고',desc:'점원, 재봉 보조, 배달 일자리와 동네 상점 광고 모음.',body:'구인 및 상점 광고\n\n[구인] 시내 서점에서 성실한 판매 보조 직원을 찾습니다. 책 정리와 손님 응대 경험이 있으면 우대합니다. 자세한 조건은 매장 방문 문의.\n\n[구인] 재봉 작업실에서 수선 보조를 구합니다. 손바느질에 익숙한 사람 환영.\n\n[광고] 중앙 거리의 문구점 — 편지지, 봉투, 잉크와 연필을 판매합니다.\n\n[광고] 봄 신상품 입고. 자세한 내용은 각 점포에 문의하십시오.'},
+{cat:'생활',title:'소피아에서 온 편지',date:'1936년 3월 12일 · 개인 서신',desc:'가족에게 보내는 짧은 안부 편지.',body:'사랑하는 가족에게,\n\n소피아에는 봄기운이 조금씩 찾아오고 있어요. 아침에는 아직 쌀쌀하지만 낮에는 햇살이 따뜻해져서 가게 앞을 지나는 사람들의 옷차림도 조금씩 가벼워졌답니다.\n\n서점 일은 여전히 바쁘지만, 책을 정리하다 마음에 드는 문장을 발견하면 잠시 쉬어 가곤 해요. 집에는 별일 없지요? 아버지께도 안부 전해 주세요.\n\n걱정하지 말고 건강히 지내세요. 곧 다시 편지할게요.'}
+];
+let category='all';
+const grid=document.getElementById('grid'),search=document.getElementById('search'),modal=document.getElementById('modal');
+function render(){const q=search.value.trim().toLowerCase();grid.innerHTML='';docs.filter(d=>(category==='all'||d.cat===category)&&(!q||(d.title+d.desc+d.body).toLowerCase().includes(q))).forEach(d=>{const b=document.createElement('button');b.className='paper';b.innerHTML='<span class="type">'+d.cat+'</span><h2>'+d.title+'</h2><p>'+d.desc+'</p><div class="date">'+d.date+'</div>';b.addEventListener('click',()=>openDoc(d));grid.appendChild(b)});if(!grid.children.length)grid.textContent='검색 결과가 없습니다.'}
+function openDoc(d){document.getElementById('mtype').textContent=d.cat;document.getElementById('mtitle').textContent=d.title;document.getElementById('mdate').textContent=d.date;document.getElementById('mbody').textContent=d.body;modal.classList.add('show')}
+function closeDoc(){modal.classList.remove('show')}
+document.getElementById('tabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;category=e.target.dataset.cat;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b===e.target));render()});
+search.addEventListener('input',render);document.getElementById('close').addEventListener('click',closeDoc);modal.addEventListener('click',e=>{if(e.target===modal)closeDoc()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDoc()});render();
+</script></body></html>
