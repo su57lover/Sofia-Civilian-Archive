@@ -121,60 +121,122 @@ footer{color:#e5d8b9;text-shadow:0 1px #302719;line-height:2}
 }
 
 
+
+.languagebar{max-width:1160px;margin:12px auto 0;padding:0 18px;display:flex;justify-content:flex-end;align-items:center;gap:9px;color:#e9ddc2;font-size:12px}
+.languagebar select,.toolbar select{font:inherit;padding:8px 10px;color:#342b20;background:#f1e6ce;border:1px solid #9e8a66;border-radius:0}
+.stats{margin:16px 0 10px;padding:10px 13px;background:#e7d9bb;border:1px solid #a18d69;color:#594a35;font:12px Georgia,serif;letter-spacing:.04em}
+.toolbar{align-items:center}
+.toolbar select{font-size:12px}
+.empty{grid-column:1/-1;text-align:center;padding:35px 15px;background:#eee2c5;border:1px dashed #a99570;color:#796c58}
+.doc-actions{display:flex;justify-content:flex-end;gap:7px;margin-bottom:8px}
+.doc-actions button{border:1px solid #b9a987;background:#e7d9bb;padding:7px 11px;font:inherit;font-size:11px;color:#342b20;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8d3028;outline-offset:3px}
+@media(max-width:650px){.languagebar{padding:0 12px}.toolbar select{flex:1}.stats{line-height:1.8}}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ header,.languagebar,.mast-meta,.intro-desk,.notice,.toolbar,.stats,footer,.doc-actions{display:none!important}
+ .modal{display:block!important;position:static!important;background:white!important;padding:0!important;overflow:visible!important}
+ .sheet{display:block!important;opacity:1!important;transform:none!important;clip-path:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:1px solid #777!important;background:white!important;color:#111!important}
+ .sheet:before{color:#555!important}
+}
 </style>
 </head>
 <body>
-<header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p>소피아 시민 기록 보관소</p><p>신문 · 잡지 자료실 · 시민 인쇄물 보존실</p></header>
-<div class="mast-meta"><span>1936년 3월 18일 · 수요일</span><span>수도 소피아 · 시민 열람실</span><span>오후의 기록 · 제03호</span></div>
+<header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p id="siteSubtitle">소피아 시민 기록 보관소</p><p id="strapline">신문 · 잡지 자료실 · 시민 인쇄물 보존실</p></header>
+<div class="languagebar"><label for="language" id="languageLabel">언어 / Language</label><select id="language" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></div>
+<div class="mast-meta" id="mastMeta"><span>1936년 3월 18일 · 수요일</span><span>수도 소피아 · 시민 열람실</span><span>오후의 기록 · 제03호</span></div>
 <main class="wrap">
 <section class="intro-desk">
-<div class="intro-main"><h2>신문·잡지 자료 보관실</h2><p>소피아 시민들이 읽었을 법한 신문과 잡지, 거리의 공고와 생활 인쇄물을 모아 둔 자료실입니다. 종이 자료를 골라 펼치듯 제목을 누르면 보관된 지면을 열람할 수 있습니다.</p></div>
-<aside class="desk-note"><strong>오늘의 열람 안내 · ЧИТАЛНЯ</strong><p>신문과 잡지는 발행일과 종류에 따라 분류되어 있습니다. 종이 묶음에서 한 장을 꺼내듯 자료를 선택해 보세요. 검색창으로 문서명과 내용을 찾을 수 있습니다.</p></aside>
+<div class="intro-main"><h2 id="introTitle">신문·잡지 자료 보관실</h2><p id="introText">소피아 시민들이 읽었을 법한 신문과 잡지, 거리의 공고와 생활 인쇄물을 모아 둔 자료실입니다. 종이 자료를 골라 펼치듯 제목을 누르면 보관된 지면을 열람할 수 있습니다.</p></div>
+<aside class="desk-note"><strong id="guideTitle">오늘의 열람 안내 · ЧИТАЛНЯ</strong><p id="guideText">신문과 잡지는 발행일과 종류에 따라 분류되어 있습니다. 종이 묶음에서 한 장을 꺼내듯 자료를 선택해 보세요. 검색창으로 문서명과 내용을 찾을 수 있습니다.</p></aside>
 </section>
-<div class="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
+<div class="notice" id="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
+<section class="stats" id="stats" aria-live="polite"></section>
 <div class="toolbar"><div class="tabs" id="tabs">
 <button class="active" data-cat="all">전체</button><button data-cat="신문">신문</button><button data-cat="잡지">잡지</button><button data-cat="공고">공고</button><button data-cat="생활">생활 기록</button>
-</div><input class="search" id="search" placeholder="문서 검색..." aria-label="문서 검색"></div>
+</div><input class="search" id="search" placeholder="문서 검색..." aria-label="문서 검색"><select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></select></div>
 <div class="grid" id="grid"></div>
 </main>
-<footer>СОФИЯ · ГРАЖДАНСКИ ЖИВОТ · 1936<br>소피아의 평범한 하루를 모아 둔 시민 기록실</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><article class="sheet"><button class="close" id="close">닫기 ✕</button><div class="type" id="mtype"></div><h2 id="mtitle"></h2><div class="date" id="mdate"></div><div class="body" id="mbody"></div></article></div>
+<footer>СОФИЯ · ГРАЖДАНСКИ ЖИВОТ · 1936<br><span id="footerText">소피아의 평범한 하루를 모아 둔 시민 기록실</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><article class="sheet"><div class="doc-actions"><button class="print" id="print">인쇄</button><button class="close" id="close">닫기 ✕</button></div><div class="type" id="mtype"></div><h2 id="mtitle"></h2><div class="date" id="mdate"></div><div class="body" id="mbody"></div></article></div>
 <script>
 const docs=[
-{cat:'신문',title:'소피아 조간신문',date:'1936년 3월 18일 · 제42호',desc:'수도 정계 소식과 왕실 관련 단신, 시장 물가를 정리한 아침 신문.',body:'소피아 조간신문\n1936년 3월 18일 · 수요일\n\n수도 소피아의 아침은 흐린 하늘 아래 시작되었다. 도심 상점들은 평소와 같이 문을 열었으며, 중앙 시장에는 이른 시간부터 시민들의 발길이 이어졌다.\n\n[국내 소식]\n정부는 물가 안정과 철도 운송 개선을 둘러싼 논의를 계속하고 있다. 관련 부처는 시민 생활에 직접 영향을 주는 생필품 유통 상황을 주시하겠다고 밝혔다.\n\n[소피아 소식]\n오후부터 약한 비가 내릴 것으로 예상된다. 시민들은 외출 시 우산과 겉옷을 준비하는 편이 좋겠다.\n\n[생활 안내]\n시내 서점과 잡화점은 통상 영업시간에 맞춰 문을 연다.'},
-{cat:'신문',title:'발칸 주변국 소식',date:'1936년 3월 17일 · 해외면',desc:'발칸 지역의 외교 동향과 교역 소식을 전하는 짧은 국제면.',body:'발칸 주변국 소식\n1936년 3월 17일\n\n발칸 각국에서는 교역과 국경 통행 문제를 둘러싼 실무 협의가 이어지고 있다. 상인들은 철도 운임과 통관 절차의 변화에 촉각을 곤두세우고 있다.\n\n소피아의 외교가에서는 주변국과의 안정적인 경제 교류가 국내 시장에도 도움이 될 것이라는 관측이 나온다. 다만 구체적인 합의가 발표된 것은 아니다.'},
-{cat:'잡지',title:'가정과 생활 · 봄호',date:'1936년 3월호',desc:'봄철 집안 정리, 수선과 절약 살림법을 소개하는 가정 잡지.',body:'가정과 생활 · 1936년 봄호\n\n[봄맞이 작은 정리]\n겨울옷을 정리하기 전에는 먼저 먼지를 털고 통풍이 잘되는 곳에 잠시 걸어 두자. 단추와 옷자락을 살펴 작은 수선을 미리 해 두면 오래 입을 수 있다.\n\n[절약 살림]\n시장에 가기 전 필요한 물품을 적어 두면 충동적인 지출을 줄이는 데 도움이 된다. 제철 채소를 활용한 수프는 간단하면서도 든든한 식사가 된다.'},
-{cat:'잡지',title:'문학 살롱',date:'1936년 봄 · 문예란',desc:'시와 단편소설, 서점과 도서관 소식을 담은 문예 소식지.',body:'문학 살롱 · 봄의 문예란\n\n책장을 넘기는 일은 낯선 도시를 여행하는 일과 닮았다. 한 권의 책은 방 안에 앉은 독자에게도 먼 곳의 풍경과 사람들을 데려온다.\n\n이번 호는 소피아의 작은 서점과 독서 모임을 소개한다. 독자 투고란은 다음 달 첫째 주까지 열려 있다.'},
-{cat:'공고',title:'중앙 시장 물가표',date:'1936년 3월 18일 · 오전 게시',desc:'시민들이 참고할 수 있도록 게시된 가상의 시장 물가 안내.',body:'소피아 중앙 시장 · 물가 안내\n1936년 3월 18일\n\n빵 한 덩이 ........  가격은 상점별 확인\n감자 ................ 계절과 공급량에 따라 변동\n양파 ................ 계절과 공급량에 따라 변동\n우유 ................ 판매처별 확인\n달걀 ................ 수량 및 크기에 따라 변동\n\n※ 본 표는 분위기 연출을 위한 창작 안내문이며 실제 당시 가격을 재현한 자료가 아닙니다.'},
-{cat:'공고',title:'국철 운행 안내',date:'1936년 봄 · 안내 게시물',desc:'소피아역 이용객을 위한 가상의 철도 안내문.',body:'불가리아 국철 · 이용 안내\n1936년 봄\n\n소피아역을 이용하는 승객은 출발 전 역 게시판에서 열차 운행 변경 여부를 확인하기 바란다. 승차권은 역 창구에서 구입할 수 있으며, 수하물은 안내된 규정에 따라 맡길 수 있다.\n\n※ 실제 시간표가 아닌 세계관용 창작 문서입니다.'},
-{cat:'공고',title:'구인 및 상점 광고',date:'1936년 3월 18일 · 생활 광고',desc:'점원, 재봉 보조, 배달 일자리와 동네 상점 광고 모음.',body:'구인 및 상점 광고\n\n[구인] 시내 서점에서 성실한 판매 보조 직원을 찾습니다. 책 정리와 손님 응대 경험이 있으면 우대합니다. 자세한 조건은 매장 방문 문의.\n\n[구인] 재봉 작업실에서 수선 보조를 구합니다. 손바느질에 익숙한 사람 환영.\n\n[광고] 중앙 거리의 문구점 — 편지지, 봉투, 잉크와 연필을 판매합니다.\n\n[광고] 봄 신상품 입고. 자세한 내용은 각 점포에 문의하십시오.'},
-{cat:'생활',title:'소피아에서 온 편지',date:'1936년 3월 12일 · 개인 서신',desc:'가족에게 보내는 짧은 안부 편지.',body:'사랑하는 가족에게,\n\n소피아에는 봄기운이 조금씩 찾아오고 있어요. 아침에는 아직 쌀쌀하지만 낮에는 햇살이 따뜻해져서 가게 앞을 지나는 사람들의 옷차림도 조금씩 가벼워졌답니다.\n\n서점 일은 여전히 바쁘지만, 책을 정리하다 마음에 드는 문장을 발견하면 잠시 쉬어 가곤 해요. 집에는 별일 없지요? 아버지께도 안부 전해 주세요.\n\n걱정하지 말고 건강히 지내세요. 곧 다시 편지할게요.'}
+{cat:'신문',dateKey:'1936-03-18',v:{
+ko:{title:'소피아 조간신문',date:'1936년 3월 18일 · 제42호',desc:'수도 정계 소식과 왕실 관련 단신, 시장 물가를 정리한 아침 신문.',body:'소피아 조간신문\n1936년 3월 18일 · 수요일\n\n수도 소피아의 아침은 흐린 하늘 아래 시작되었다. 도심 상점들은 평소와 같이 문을 열었으며, 중앙 시장에는 이른 시간부터 시민들의 발길이 이어졌다.\n\n[국내 소식]\n정부는 물가 안정과 철도 운송 개선을 둘러싼 논의를 계속하고 있다. 관련 부처는 시민 생활에 직접 영향을 주는 생필품 유통 상황을 주시하겠다고 밝혔다.\n\n[소피아 소식]\n오후부터 약한 비가 내릴 것으로 예상된다. 시민들은 외출 시 우산과 겉옷을 준비하는 편이 좋겠다.\n\n[생활 안내]\n시내 서점과 잡화점은 통상 영업시간에 맞춰 문을 연다.'},
+en:{title:'Sofia Morning Gazette',date:'18 March 1936 · No. 42',desc:'A morning paper covering the capital, brief royal notices, and market conditions.',body:'SOFIA MORNING GAZETTE\nWednesday, 18 March 1936\n\nThe morning in Sofia began beneath an overcast sky. Shops in the city centre opened as usual, while residents were already making their way to the Central Market.\n\n[DOMESTIC NEWS]\nDiscussions continue on price stability and improvements to railway transport. The relevant offices say they are monitoring the supply of everyday necessities.\n\n[SOFIA]\nLight rain is expected later in the afternoon. Residents are advised to take an umbrella and a coat when going out.\n\n[PUBLIC NOTICE]\nBookshops and general stores across the city are expected to follow their regular opening hours.'},
+ja:{title:'ソフィア朝刊',date:'1936年3月18日 · 第42号',desc:'首都の動向、王室関連の短報、市場の様子を伝える朝刊。',body:'ソフィア朝刊\n1936年3月18日・水曜日\n\n曇り空の下、ソフィアの朝が始まった。市内中心部の商店はいつも通り店を開き、中央市場には早くから市民の姿が見られた。\n\n【国内ニュース】\n物価の安定と鉄道輸送の改善をめぐる協議が続いている。関係当局は生活必需品の流通状況を注視するとしている。\n\n【ソフィア】\n午後から弱い雨が予想される。外出の際は傘と上着を用意したい。\n\n【暮らしの案内】\n市内の書店や雑貨店は通常の営業時間に営業する見込み。'}}},
+{cat:'신문',dateKey:'1936-03-17',v:{
+ko:{title:'발칸 주변국 소식',date:'1936년 3월 17일 · 해외면',desc:'발칸 지역의 외교 동향과 교역 소식을 전하는 짧은 국제면.',body:'발칸 주변국 소식\n1936년 3월 17일\n\n발칸 각국에서는 교역과 국경 통행 문제를 둘러싼 실무 협의가 이어지고 있다. 상인들은 철도 운임과 통관 절차의 변화에 촉각을 곤두세우고 있다.\n\n소피아의 외교가에서는 주변국과의 안정적인 경제 교류가 국내 시장에도 도움이 될 것이라는 관측이 나온다. 다만 구체적인 합의가 발표된 것은 아니다.'},
+en:{title:'News from the Balkans',date:'17 March 1936 · Foreign Desk',desc:'A brief international page on diplomacy and trade across the Balkans.',body:'NEWS FROM THE BALKANS\n17 March 1936\n\nWorking-level discussions continue across the Balkan states concerning trade and border crossings. Merchants are watching possible changes to railway fares and customs procedures.\n\nObservers in Sofia suggest that stable economic relations with neighbouring countries could benefit the domestic market. No formal agreement has yet been announced.'},
+ja:{title:'バルカン諸国の便り',date:'1936年3月17日 · 外信面',desc:'バルカン地域の外交動向と貿易を伝える短い国際記事。',body:'バルカン諸国の便り\n1936年3月17日\n\nバルカン各国では、貿易や国境通過をめぐる実務協議が続いている。商人たちは鉄道運賃や通関手続きの変更に注目している。\n\nソフィアの外交関係者の間では、近隣諸国との安定した経済交流が国内市場にも利益をもたらすとの見方がある。ただし、具体的な合意はまだ発表されていない。'}}},
+{cat:'잡지',dateKey:'1936-03-01',v:{
+ko:{title:'가정과 생활 · 봄호',date:'1936년 3월호',desc:'봄철 집안 정리, 수선과 절약 살림법을 소개하는 가정 잡지.',body:'가정과 생활 · 1936년 봄호\n\n[봄맞이 작은 정리]\n겨울옷을 정리하기 전에는 먼저 먼지를 털고 통풍이 잘되는 곳에 잠시 걸어 두자. 단추와 옷자락을 살펴 작은 수선을 미리 해 두면 오래 입을 수 있다.\n\n[절약 살림]\n시장에 가기 전 필요한 물품을 적어 두면 충동적인 지출을 줄이는 데 도움이 된다. 제철 채소를 활용한 수프는 간단하면서도 든든한 식사가 된다.'},
+en:{title:'Home & Living · Spring Issue',date:'March 1936 Issue',desc:'A household magazine with spring cleaning, mending, and frugal-living advice.',body:'HOME & LIVING · SPRING 1936\n\n[A LITTLE SPRING CLEANING]\nBefore putting winter clothes away, brush off the dust and leave them to air. Check buttons and hems; small repairs made now can extend the life of a garment.\n\n[THE FRUGAL HOUSEHOLD]\nWriting a shopping list before visiting the market can help prevent unnecessary spending. A soup made with seasonal vegetables is both simple and nourishing.'},
+ja:{title:'家庭と暮らし · 春号',date:'1936年3月号',desc:'春の掃除、衣服の繕い、節約の知恵を紹介する家庭雑誌。',body:'家庭と暮らし・1936年春号\n\n【春の小さな片づけ】\n冬物をしまう前に、まずほこりを払い、風通しのよい場所にしばらく掛けておこう。ボタンや裾を確認し、小さなほころびを直しておけば長く着られる。\n\n【倹約の暮らし】\n市場へ行く前に必要な品を書き出しておくと、無駄な買い物を減らせる。旬の野菜を使ったスープは、手軽で栄養のある一品だ。'}}},
+{cat:'잡지',dateKey:'1936-03-01',v:{
+ko:{title:'문학 살롱',date:'1936년 봄 · 문예란',desc:'시와 단편소설, 서점과 도서관 소식을 담은 문예 소식지.',body:'문학 살롱 · 봄의 문예란\n\n책장을 넘기는 일은 낯선 도시를 여행하는 일과 닮았다. 한 권의 책은 방 안에 앉은 독자에게도 먼 곳의 풍경과 사람들을 데려온다.\n\n이번 호는 소피아의 작은 서점과 독서 모임을 소개한다. 독자 투고란은 다음 달 첫째 주까지 열려 있다.'},
+en:{title:'The Literary Salon',date:'Spring 1936 · Arts & Letters',desc:'A literary bulletin featuring poetry, short fiction, bookshops, and reading circles.',body:'THE LITERARY SALON · SPRING NOTES\n\nTurning the pages of a book is much like travelling through an unfamiliar city. A single volume can bring distant landscapes and new people into the room of a reader.\n\nThis issue visits small bookshops and reading circles in Sofia. Letters from readers will be accepted until the first week of next month.'},
+ja:{title:'文学サロン',date:'1936年春 · 文芸欄',desc:'詩や短編小説、書店や読書会の話題を集めた文芸便り。',body:'文学サロン・春の文芸欄\n\n本のページをめくることは、見知らぬ街を旅することに似ている。一冊の本は、部屋に座る読者のもとへ遠い風景や人々を連れてくる。\n\n今号ではソフィアの小さな書店と読書会を紹介する。読者投稿は来月第一週まで受け付ける。'}}},
+{cat:'공고',dateKey:'1936-03-18',v:{
+ko:{title:'중앙 시장 물가표',date:'1936년 3월 18일 · 오전 게시',desc:'시민들이 참고할 수 있도록 게시된 가상의 시장 물가 안내.',body:'소피아 중앙 시장 · 물가 안내\n1936년 3월 18일\n\n빵 한 덩이 ........  가격은 상점별 확인\n감자 ................ 계절과 공급량에 따라 변동\n양파 ................ 계절과 공급량에 따라 변동\n우유 ................ 판매처별 확인\n달걀 ................ 수량 및 크기에 따라 변동\n\n※ 본 표는 분위기 연출을 위한 창작 안내문이며 실제 당시 가격을 재현한 자료가 아닙니다.'},
+en:{title:'Central Market Price Notice',date:'18 March 1936 · Posted in the Morning',desc:'A fictional market notice prepared for residents and visitors.',body:'SOFIA CENTRAL MARKET · PRICE NOTICE\n18 March 1936\n\nLoaf of bread ........ Ask individual vendors\nPotatoes ............. Varies by season and supply\nOnions ............... Varies by season and supply\nMilk ................. Check with the seller\nEggs ................. Depends on size and quantity\n\nNOTE: This is a fictional notice created for atmosphere; it does not reproduce verified historical prices.'},
+ja:{title:'中央市場・価格案内',date:'1936年3月18日 · 午前掲示',desc:'市民向けに掲示された架空の市場価格案内。',body:'ソフィア中央市場・価格案内\n1936年3月18日\n\nパン一斤 ............. 各店で確認\nじゃがいも ........... 季節と供給量により変動\n玉ねぎ ............... 季節と供給量により変動\n牛乳 ................. 販売店で確認\n卵 ................... 大きさと数量による\n\n※雰囲気を演出するための創作掲示であり、実際の当時の価格を再現したものではありません。'}}},
+{cat:'공고',dateKey:'1936-03-01',v:{
+ko:{title:'국철 운행 안내',date:'1936년 봄 · 안내 게시물',desc:'소피아역 이용객을 위한 가상의 철도 안내문.',body:'불가리아 국철 · 이용 안내\n1936년 봄\n\n소피아역을 이용하는 승객은 출발 전 역 게시판에서 열차 운행 변경 여부를 확인하기 바란다. 승차권은 역 창구에서 구입할 수 있으며, 수하물은 안내된 규정에 따라 맡길 수 있다.\n\n※ 실제 시간표가 아닌 세계관용 창작 문서입니다.'},
+en:{title:'National Railways Notice',date:'Spring 1936 · Passenger Information',desc:'A fictional railway notice for passengers using Sofia Station.',body:'BULGARIAN NATIONAL RAILWAYS · PASSENGER NOTICE\nSpring 1936\n\nPassengers departing from Sofia Station are advised to check the station noticeboard for service changes before travelling. Tickets may be purchased at the station counters. Baggage is accepted according to the posted regulations.\n\nNOTE: This is a fictional in-universe document, not an authentic historical timetable.'},
+ja:{title:'国鉄・運行案内',date:'1936年春 · 乗客向け掲示',desc:'ソフィア駅の利用者向けに作られた架空の鉄道案内。',body:'ブルガリア国鉄・乗客へのお知らせ\n1936年春\n\nソフィア駅をご利用のお客様は、出発前に駅の掲示板で運行変更の有無をご確認ください。乗車券は駅の窓口で購入できます。手荷物は掲示された規則に従ってお預けください。\n\n※実際の時刻表ではなく、世界観用に作成した架空の文書です。'}}},
+{cat:'공고',dateKey:'1936-03-18',v:{
+ko:{title:'구인 및 상점 광고',date:'1936년 3월 18일 · 생활 광고',desc:'점원, 재봉 보조, 배달 일자리와 동네 상점 광고 모음.',body:'구인 및 상점 광고\n\n[구인] 시내 서점에서 성실한 판매 보조 직원을 찾습니다. 책 정리와 손님 응대 경험이 있으면 우대합니다. 자세한 조건은 매장 방문 문의.\n\n[구인] 재봉 작업실에서 수선 보조를 구합니다. 손바느질에 익숙한 사람 환영.\n\n[광고] 중앙 거리의 문구점 — 편지지, 봉투, 잉크와 연필을 판매합니다.\n\n[광고] 봄 신상품 입고. 자세한 내용은 각 점포에 문의하십시오.'},
+en:{title:'Situations Vacant & Shop Notices',date:'18 March 1936 · Classifieds',desc:'Local advertisements for shop assistants, sewing work, deliveries, and stores.',body:'SITUATIONS VACANT & SHOP NOTICES\n\n[POSITION] A bookshop in the city centre seeks a reliable sales assistant. Experience arranging books and serving customers is preferred. Apply in person for details.\n\n[POSITION] A tailoring workshop requires an assistant for mending work. Applicants familiar with hand sewing are welcome.\n\n[SHOP] The stationery shop on Central Street sells writing paper, envelopes, ink, and pencils.\n\n[NOTICE] New spring goods have arrived. Please enquire at the respective shops.'},
+ja:{title:'求人・商店広告',date:'1936年3月18日 · 三行広告',desc:'店員、縫製補助、配達の求人と近隣商店の広告。',body:'求人・商店広告\n\n【求人】市内中心部の書店で、誠実な販売補助員を募集。書籍整理や接客の経験者を優遇。詳しくは店頭で問い合わせのこと。\n\n【求人】仕立て作業所で補修作業の助手を募集。手縫いに慣れた方歓迎。\n\n【広告】中央通りの文房具店—便箋、封筒、インク、鉛筆を販売。\n\n【お知らせ】春の新商品が入荷。詳細は各店舗まで。'}}},
+{cat:'생활',dateKey:'1936-03-12',v:{
+ko:{title:'소피아에서 온 편지',date:'1936년 3월 12일 · 개인 서신',desc:'가족에게 보내는 짧은 안부 편지.',body:'사랑하는 가족에게,\n\n소피아에는 봄기운이 조금씩 찾아오고 있어요. 아침에는 아직 쌀쌀하지만 낮에는 햇살이 따뜻해져서 가게 앞을 지나는 사람들의 옷차림도 조금씩 가벼워졌답니다.\n\n서점 일은 여전히 바쁘지만, 책을 정리하다 마음에 드는 문장을 발견하면 잠시 쉬어 가곤 해요. 집에는 별일 없지요? 아버지께도 안부 전해 주세요.\n\n걱정하지 말고 건강히 지내세요. 곧 다시 편지할게요.'},
+en:{title:'A Letter from Sofia',date:'12 March 1936 · Private Correspondence',desc:'A short letter home, sharing everyday news with family.',body:'My dear family,\n\nSpring is slowly making its way to Sofia. The mornings are still chilly, but the sunlight is warmer at midday, and the people passing the shop are beginning to dress more lightly.\n\nThe bookshop remains busy, but sometimes I pause when I come across a sentence I like while arranging the shelves. I hope all is well at home. Please give Father my regards.\n\nTake care and do not worry. I will write again soon.'},
+ja:{title:'ソフィアからの手紙',date:'1936年3月12日 · 私信',desc:'家族へ日々の様子を伝える短い便り。',body:'大切な家族のみんなへ\n\nソフィアにも少しずつ春の気配が訪れています。朝はまだ肌寒いけれど、昼の日差しは暖かくなり、店の前を通る人々の服装も少しずつ軽やかになってきました。\n\n書店の仕事は相変わらず忙しいけれど、本を整理しているときに気に入った一文を見つけると、少し手を休めることがあります。家では変わりありませんか。父にもよろしく伝えてください。\n\nどうか元気で。心配しないでくださいね。またすぐに手紙を書きます。'}}}
 ];
-let category='all';
-const grid=document.getElementById('grid'),search=document.getElementById('search'),modal=document.getElementById('modal');
-function render(){const q=search.value.trim().toLowerCase();grid.innerHTML='';docs.filter(d=>(category==='all'||d.cat===category)&&(!q||(d.title+d.desc+d.body).toLowerCase().includes(q))).forEach(d=>{const b=document.createElement('button');b.className='paper';b.innerHTML='<span class="type">ДОКУМЕНТ · '+String(d.cat).toUpperCase()+'</span><h2>'+d.title+'</h2><p>'+d.desc+'</p><div class="date">'+d.date+'</div>';b.addEventListener('click',()=>openDoc(d));grid.appendChild(b)});if(!grid.children.length)grid.textContent='검색 결과가 없습니다.'}
+const ui={
+ko:{subtitle:'소피아 시민 기록 보관소',strap:'신문 · 잡지 자료실 · 시민 인쇄물 보존실',mast:['1936년 3월 18일 · 수요일','수도 소피아 · 시민 열람실','오후의 기록 · 제03호'],intro:'신문·잡지 자료 보관실',introText:'소피아 시민들이 읽었을 법한 신문과 잡지, 거리의 공고와 생활 인쇄물을 모아 둔 자료실입니다. 종이 자료를 골라 펼치듯 제목을 누르면 보관된 지면을 열람할 수 있습니다.',guide:'오늘의 열람 안내 · ЧИТАЛНЯ',guideText:'신문과 잡지는 발행일과 종류에 따라 분류되어 있습니다. 종이 묶음에서 한 장을 꺼내듯 자료를 선택해 보세요. 검색창으로 문서명과 내용을 찾을 수 있습니다.',notice:'※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.',cats:['전체','신문','잡지','공고','생활 기록'],search:'문서 검색...',sortNew:'최신순',sortOld:'오래된순',count:'보관 자료',unit:'건',empty:'검색 결과가 없습니다.',open:'열람하기',close:'닫기 ✕',print:'인쇄',footer:'소피아의 평범한 하루를 모아 둔 시민 기록실',all:'전체 자료',dateLabel:'발행일',docLabel:'자료'},
+en:{subtitle:'Sofia Civilian Archive',strap:'NEWSPAPERS · PERIODICALS · CIVIC PRINT',mast:['Wednesday, 18 March 1936','Sofia · Public Reading Room','Afternoon Records · No. 03'],intro:'Newspaper & Periodical Archive',introText:'A collection of newspapers, magazines, public notices, and everyday printed matter that Sofia residents might have encountered. Select a paper to unfold and read its preserved page.',guide:'READING ROOM · VISITOR GUIDE',guideText:'Newspapers and periodicals are arranged by date and category. Choose an item as though taking a sheet from a stack. Search titles and document text using the search field.',notice:'NOTE: All documents and articles here are fictional creations set in Bulgaria in 1936. They are not authentic historical sources.',cats:['All','Newspapers','Periodicals','Notices','Personal records'],search:'Search the archive...',sortNew:'Newest first',sortOld:'Oldest first',count:'Archived items',unit:'items',empty:'No matching records found.',open:'Open document',close:'Close ✕',print:'Print',footer:'A reading room preserving the ordinary days of Sofia',all:'All records',dateLabel:'Date',docLabel:'Record'},
+ja:{subtitle:'ソフィア市民記録アーカイブ',strap:'新聞 · 雑誌 · 市民向け印刷物',mast:['1936年3月18日 · 水曜日','首都ソフィア · 市民閲覧室','午後の記録 · 第03号'],intro:'新聞・雑誌資料室',introText:'ソフィアの市民が手にしたであろう新聞や雑誌、街の掲示、日々の印刷物を集めた資料室です。紙面を一枚取り出すように項目を選ぶと、保存された内容を読めます。',guide:'閲覧案内 · ЧИТАЛНЯ',guideText:'新聞と雑誌は発行日と種類ごとに整理されています。紙の束から一枚を選ぶように資料を開いてください。検索欄では題名や本文を検索できます。',notice:'※ここに掲載されている文書や記事は、1936年のブルガリアを舞台にした創作物です。実際の史料ではありません。',cats:['すべて','新聞','雑誌','掲示・告知','個人記録'],search:'資料を検索...',sortNew:'新しい順',sortOld:'古い順',count:'所蔵資料',unit:'件',empty:'該当する資料はありません。',open:'資料を開く',close:'閉じる ✕',print:'印刷',footer:'ソフィアのありふれた日々を保存する市民資料室',all:'全資料',dateLabel:'発行日',docLabel:'資料'}
+};
+const catKeys=['all','신문','잡지','공고','생활'];
+let lang='ko',category='all',activeDoc=null,lastTrigger=null;
+const $=id=>document.getElementById(id),grid=$('grid'),search=$('search'),modal=$('modal');
+function tr(d){return d.v[lang]}
+function catName(cat){return catKeys.indexOf(cat)===0?ui[lang].cats[0]:ui[lang].cats[catKeys.indexOf(cat)]}
+function applyLanguage(){
+ const t=ui[lang];document.documentElement.lang=lang;$('siteSubtitle').textContent=t.subtitle;$('strapline').textContent=t.strap;
+ $('mastMeta').innerHTML=t.mast.map(x=>'<span></span>').join('');[...$('mastMeta').children].forEach((el,i)=>el.textContent=t.mast[i]);
+ $('introTitle').textContent=t.intro;$('introText').textContent=t.introText;$('guideTitle').textContent=t.guide;$('guideText').textContent=t.guideText;$('notice').textContent=t.notice;
+ $('languageLabel').textContent=lang==='ko'?'언어 / Language':lang==='ja'?'言語 / Language':'Language';
+ $('search').placeholder=t.search;$('search').setAttribute('aria-label',t.search);$('sort').options[0].textContent=t.sortNew;$('sort').options[1].textContent=t.sortOld;
+ $('close').textContent=t.close;$('print').textContent=t.print;$('footerText').textContent=t.footer;
+ [...$('tabs').querySelectorAll('button')].forEach((b,i)=>{b.textContent=t.cats[i];b.setAttribute('aria-label',t.cats[i])});
+ render();
+}
+function render(){
+ const t=ui[lang],q=search.value.trim().toLocaleLowerCase(lang),sort=$('sort').value;
+ const items=docs.filter(d=>(category==='all'||d.cat===category)&&(!q||Object.values(tr(d)).join(' ').toLocaleLowerCase(lang).includes(q)));
+ items.sort((a,b)=>sort==='new'?b.dateKey.localeCompare(a.dateKey):a.dateKey.localeCompare(b.dateKey));
+ grid.innerHTML='';
+ items.forEach(d=>{
+  const v=tr(d),b=document.createElement('button');b.type='button';b.className='paper';b.setAttribute('aria-label',t.open+': '+v.title);
+  const type=document.createElement('span');type.className='type';type.textContent='СОФИЯ · '+catName(d.cat).toLocaleUpperCase(lang);
+  const h=document.createElement('h2');h.textContent=v.title;
+  const p=document.createElement('p');p.textContent=v.desc;
+  const date=document.createElement('div');date.className='date';date.textContent=v.date;
+  b.append(type,h,p,date);b.addEventListener('click',()=>openDoc(d,b));grid.appendChild(b);
+ });
+ if(!items.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t.empty;grid.appendChild(empty)}
+ const counts=docs.reduce((a,d)=>(a[d.cat]=(a[d.cat]||0)+1,a),{});
+ $('stats').textContent=t.count+' · '+docs.length+' '+t.unit+'  |  '+t.cats[1]+' '+(counts['신문']||0)+'  ·  '+t.cats[2]+' '+(counts['잡지']||0)+'  ·  '+t.cats[3]+' '+(counts['공고']||0)+'  ·  '+t.cats[4]+' '+(counts['생활']||0);
+}
 let paperAudio=null;
-function playPaperRustle(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  if(!paperAudio)paperAudio=new AC();
-  if(paperAudio.state==='suspended')paperAudio.resume();
-  const ctx=paperAudio,now=ctx.currentTime;
-  const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.42),ctx.sampleRate),data=buffer.getChannelData(0);
-  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
-  const src=ctx.createBufferSource();src.buffer=buffer;
-  const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=.65;
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.001,now);gain.gain.linearRampToValueAtTime(.19,now+.035);gain.gain.exponentialRampToValueAtTime(.001,now+.38);
-  src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(now);src.stop(now+.42);
- }catch(e){}
-}
-function openDoc(d){
- playPaperRustle();
- document.getElementById('mtype').textContent=d.cat;document.getElementById('mtitle').textContent=d.title;document.getElementById('mdate').textContent=d.date;document.getElementById('mbody').textContent=d.body;
- const sheet=document.querySelector('.sheet');sheet.classList.remove('unfolded');modal.classList.add('show');
- requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('unfolded')));
-}
-function closeDoc(){document.querySelector('.sheet').classList.remove('unfolded');modal.classList.remove('show')}
-document.getElementById('tabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;category=e.target.dataset.cat;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b===e.target));render()});
-search.addEventListener('input',render);document.getElementById('close').addEventListener('click',closeDoc);modal.addEventListener('click',e=>{if(e.target===modal)closeDoc()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDoc()});render();
+function playPaperRustle(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!paperAudio)paperAudio=new AC();if(paperAudio.state==='suspended')paperAudio.resume();const ctx=paperAudio,now=ctx.currentTime,buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.42),ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);const src=ctx.createBufferSource();src.buffer=buffer;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=.65;const gain=ctx.createGain();gain.gain.setValueAtTime(.001,now);gain.gain.linearRampToValueAtTime(.19,now+.035);gain.gain.exponentialRampToValueAtTime(.001,now+.38);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(now);src.stop(now+.42)}catch(e){}}
+function openDoc(d,trigger){activeDoc=d;lastTrigger=trigger;playPaperRustle();const v=tr(d),t=ui[lang];$('mtype').textContent=catName(d.cat)+' · '+t.docLabel;$('mtitle').textContent=v.title;$('mdate').textContent=t.dateLabel+' · '+v.date;$('mbody').textContent=v.body;const sheet=document.querySelector('.sheet');sheet.classList.remove('unfolded');modal.classList.add('show');modal.setAttribute('aria-label',v.title);requestAnimationFrame(()=>requestAnimationFrame(()=>{sheet.classList.add('unfolded');$('close').focus()}))}
+function closeDoc(){document.querySelector('.sheet').classList.remove('unfolded');modal.classList.remove('show');if(lastTrigger)lastTrigger.focus();activeDoc=null}
+$('language').addEventListener('change',e=>{lang=e.target.value;applyLanguage();if(activeDoc){const d=activeDoc;const v=tr(d);$('mtype').textContent=catName(d.cat)+' · '+ui[lang].docLabel;$('mtitle').textContent=v.title;$('mdate').textContent=ui[lang].dateLabel+' · '+v.date;$('mbody').textContent=v.body;modal.setAttribute('aria-label',v.title)}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));render()});
+search.addEventListener('input',render);$('sort').addEventListener('change',render);$('close').addEventListener('click',closeDoc);$('print').addEventListener('click',()=>window.print());modal.addEventListener('click',e=>{if(e.target===modal)closeDoc()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeDoc()});
+applyLanguage();
 </script></body></html>
