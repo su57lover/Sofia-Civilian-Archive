@@ -52,6 +52,18 @@ footer{color:#e5d8b9;text-shadow:0 1px #302719;line-height:2}
 .close{font-size:11px;background:#e7d9bb}
 @media(max-width:650px){header:after{position:static;display:inline-block;margin-top:12px;transform:rotate(-4deg)}.intro-desk{grid-template-columns:1fr}.wrap{padding:0 12px}.paper{min-height:185px}}
 
+
+/* Folded paper cards and unfolding document */
+.paper{overflow:hidden;transform-origin:top center;background-image:linear-gradient(135deg,transparent 0 17px,#d8c8a6 18px,#f5ebd5 20px);background-repeat:no-repeat;background-position:top right;background-size:24px 24px}
+.paper:before{inset:7px 7px 7px 7px;border:1px solid #d4c4a1}
+.paper:after{content:"";position:absolute;top:0;right:0;width:23px;height:23px;background:linear-gradient(225deg,#c8b58f 0 48%,#f7edd8 50%);border-left:1px solid #b7a27c;border-bottom:1px solid #b7a27c;box-shadow:-2px 2px 4px #382b1b18}
+.paper:hover{transform:translateY(-4px) rotate(-.25deg);box-shadow:4px 7px 0 #33291d25,0 10px 20px #241b1028}
+.paper:active{transform:translateY(1px) scale(.985)}
+.modal{perspective:1200px}
+.sheet{opacity:0;transform:rotateX(-13deg) scaleY(.12);transform-origin:top center;clip-path:inset(0 0 88% 0 round 2px);transition:transform .58s cubic-bezier(.2,.75,.2,1),opacity .25s ease,clip-path .58s cubic-bezier(.2,.75,.2,1)}
+.sheet.unfolded{opacity:1;transform:rotateX(0) scaleY(1);clip-path:inset(0 0 0 0 round 2px)}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}.paper{transition:none}}
+
 </style>
 </head>
 <body>
@@ -84,8 +96,28 @@ const docs=[
 let category='all';
 const grid=document.getElementById('grid'),search=document.getElementById('search'),modal=document.getElementById('modal');
 function render(){const q=search.value.trim().toLowerCase();grid.innerHTML='';docs.filter(d=>(category==='all'||d.cat===category)&&(!q||(d.title+d.desc+d.body).toLowerCase().includes(q))).forEach(d=>{const b=document.createElement('button');b.className='paper';b.innerHTML='<span class="type">ДОКУМЕНТ · '+String(d.cat).toUpperCase()+'</span><h2>'+d.title+'</h2><p>'+d.desc+'</p><div class="date">'+d.date+'</div>';b.addEventListener('click',()=>openDoc(d));grid.appendChild(b)});if(!grid.children.length)grid.textContent='검색 결과가 없습니다.'}
-function openDoc(d){document.getElementById('mtype').textContent=d.cat;document.getElementById('mtitle').textContent=d.title;document.getElementById('mdate').textContent=d.date;document.getElementById('mbody').textContent=d.body;modal.classList.add('show')}
-function closeDoc(){modal.classList.remove('show')}
+let paperAudio=null;
+function playPaperRustle(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!paperAudio)paperAudio=new AC();
+  if(paperAudio.state==='suspended')paperAudio.resume();
+  const ctx=paperAudio,now=ctx.currentTime;
+  const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.42),ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+  const src=ctx.createBufferSource();src.buffer=buffer;
+  const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=.65;
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.001,now);gain.gain.linearRampToValueAtTime(.19,now+.035);gain.gain.exponentialRampToValueAtTime(.001,now+.38);
+  src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(now);src.stop(now+.42);
+ }catch(e){}
+}
+function openDoc(d){
+ playPaperRustle();
+ document.getElementById('mtype').textContent=d.cat;document.getElementById('mtitle').textContent=d.title;document.getElementById('mdate').textContent=d.date;document.getElementById('mbody').textContent=d.body;
+ const sheet=document.querySelector('.sheet');sheet.classList.remove('unfolded');modal.classList.add('show');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('unfolded')));
+}
+function closeDoc(){document.querySelector('.sheet').classList.remove('unfolded');modal.classList.remove('show')}
 document.getElementById('tabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;category=e.target.dataset.cat;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b===e.target));render()});
 search.addEventListener('input',render);document.getElementById('close').addEventListener('click',closeDoc);modal.addEventListener('click',e=>{if(e.target===modal)closeDoc()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDoc()});render();
 </script></body></html>
