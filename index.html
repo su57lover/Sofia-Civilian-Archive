@@ -15,11 +15,53 @@ header{padding:34px 18px 25px;text-align:center;background:linear-gradient(#e9dd
 footer{text-align:center;padding:30px 10px;color:#4d4131;font-size:12px}
 .modal{display:none;position:fixed;inset:0;background:#17130fd9;z-index:5;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.sheet{max-width:720px;width:100%;background:#f3e9d2;padding:clamp(22px,5vw,42px);border:7px double #b6a27d;box-shadow:0 12px 45px #0008;max-height:90vh;overflow:auto}.sheet h2{font:800 27px 'Nanum Myeongjo',serif;margin:12px 0}.sheet .body{white-space:pre-line;line-height:2;font-size:15px;margin-top:20px}.close{float:right;border:1px solid var(--line);background:transparent;padding:7px 12px;font:inherit;cursor:pointer}
 @media(max-width:550px){.search{margin-left:0;width:100%}.toolbar{align-items:stretch}.tabs{width:100%}.tabs button{flex:1}}
+
+/* 1930s reading-room atmosphere */
+body{background-color:#82765f;background-image:radial-gradient(ellipse at 15% 10%,#d8c8a6 0,transparent 42%),radial-gradient(ellipse at 85% 75%,#5e5546 0,transparent 48%),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 5px)}
+header{position:relative;overflow:hidden;padding:28px 18px 23px;background-color:#e8dbbc;background-image:linear-gradient(90deg,#d9c9a7aa 1px,transparent 1px),linear-gradient(#d9c9a755 1px,transparent 1px);background-size:5px 5px;border-top:8px solid #3b3023;border-bottom:6px double #3b3023}
+header:after{content:"СОФИЯ · 1936";position:absolute;right:clamp(12px,5vw,70px);top:25px;border:2px solid #8d3028;color:#8d3028;padding:7px 10px;font:700 10px Georgia,serif;letter-spacing:.14em;transform:rotate(8deg);opacity:.78}
+header .kicker{font-family:Georgia,serif;font-weight:bold;letter-spacing:.3em}
+header h1{font-size:clamp(32px,7vw,58px);letter-spacing:.04em;text-shadow:1px 1px #fff8}
+header p:last-child{display:inline-block;margin-top:12px;padding:5px 14px;border-top:1px solid #9f8d6d;border-bottom:1px solid #9f8d6d;letter-spacing:.12em}
+.mast-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1050px;margin:0 auto 18px;padding:9px 14px;border-top:1px solid #a89470;border-bottom:3px double #a89470;font-size:11px;letter-spacing:.06em;color:#5f513d}
+.wrap{max-width:1160px;margin:28px auto;padding:0 18px}
+.intro-desk{display:grid;grid-template-columns:1.4fr .8fr;gap:14px;margin:0 0 22px}
+.intro-main,.desk-note{background:#eee2c5;border:1px solid #a99570;padding:17px 19px;box-shadow:3px 4px 0 #33291d25;position:relative}
+.intro-main:before,.desk-note:before{content:"";position:absolute;inset:5px;border:1px solid #d0bf9c;pointer-events:none}
+.intro-main h2{font:700 19px 'Nanum Myeongjo',serif;margin:0 0 8px}
+.intro-main p,.desk-note p{font-size:12px;line-height:1.8;margin:0;color:#675943}
+.desk-note{background:#e5d7b8}
+.desk-note strong{display:block;color:#8d3028;font-size:11px;letter-spacing:.14em;margin-bottom:7px}
+.notice{background:#e8dcc0;border:1px dashed #9f8c68;box-shadow:inset 0 0 18px #8b76551a;font-size:12px}
+.toolbar{padding:10px;background:#d7c7a5;border:1px solid #a18d69;box-shadow:inset 0 0 10px #5d4b2c22}
+.tabs button{background:#eee3ca;border:1px solid #9e8a66;font-size:12px}
+.tabs button.active{background:#493b2b;color:#f1e5c9;box-shadow:inset 0 0 0 1px #b5a17a}
+.search{background:#f4ead4;border-color:#9e8a66;font-size:12px}
+.paper{background-color:#f0e5cc;background-image:linear-gradient(90deg,#d8c7a3 0 1px,transparent 1px),linear-gradient(#d8c7a322 1px,transparent 1px);background-size:7px 7px;border:1px solid #b5a17b;box-shadow:3px 4px 0 #33291d25,0 7px 16px #241b1020;min-height:205px;padding:22px 20px}
+.paper:before{inset:7px;border:1px solid #d4c4a1}
+.paper:after{content:"열람 가능";position:absolute;right:17px;bottom:15px;font-size:9px;letter-spacing:.1em;color:#9a8763}
+.paper h2{font-size:21px;border-bottom:1px solid #c6b48f;padding-bottom:9px}
+.paper p{font-size:12px}
+.type{font-family:Georgia,serif;font-weight:bold;letter-spacing:.2em}
+.date{font-family:Georgia,serif;letter-spacing:.04em}
+footer{color:#e5d8b9;text-shadow:0 1px #302719;line-height:2}
+.sheet{background-color:#f1e6ce;background-image:repeating-linear-gradient(0deg,transparent 0 29px,#9d89651c 30px);border:8px double #a18c65;box-shadow:0 16px 55px #0009}
+.sheet:before{content:"SOFIA CIVIC PAPERS · READING ROOM";display:block;font:10px Georgia,serif;letter-spacing:.18em;text-align:center;color:#8d3028;border-bottom:3px double #9f8b68;padding-bottom:10px}
+.sheet h2{font-size:clamp(23px,5vw,31px);text-align:center;padding:8px 0;border-bottom:1px solid #c4b28f}
+.sheet .body{font-size:14px;line-height:2.05}
+.close{font-size:11px;background:#e7d9bb}
+@media(max-width:650px){header:after{position:static;display:inline-block;margin-top:12px;transform:rotate(-4deg)}.intro-desk{grid-template-columns:1fr}.wrap{padding:0 12px}.paper{min-height:185px}}
+
 </style>
 </head>
 <body>
 <header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p>소피아 시민 기록 보관소</p><p>신문 · 잡지 · 공고 · 생활 기록</p></header>
+<div class="mast-meta"><span>1936년 3월 18일 · 수요일</span><span>수도 소피아 · 시민 열람실</span><span>오후의 기록 · 제03호</span></div>
 <main class="wrap">
+<section class="intro-desk">
+<div class="intro-main"><h2>시민 기록 열람실</h2><p>신문 한 장, 오래된 편지 한 통에도 도시의 하루가 남아 있습니다. 아래 서류철을 선택하면 당시 소피아 시민들이 접했을 법한 인쇄물과 생활 기록을 열람할 수 있습니다.</p></div>
+<aside class="desk-note"><strong>오늘의 열람 안내 · ЧИТАЛНЯ</strong><p>자료는 종류별로 분류되어 있습니다. 제목을 누르면 원문을 펼쳐 볼 수 있으며, 검색창에서 문서명과 내용을 찾을 수 있습니다.</p></aside>
+</section>
 <div class="notice">※ 이곳의 문서와 기사들은 1936년 불가리아를 배경으로 창작한 가상 기록물입니다. 실제 역사 자료가 아닙니다.</div>
 <div class="toolbar"><div class="tabs" id="tabs">
 <button class="active" data-cat="all">전체</button><button data-cat="신문">신문</button><button data-cat="잡지">잡지</button><button data-cat="공고">공고</button><button data-cat="생활">생활 기록</button>
@@ -41,7 +83,7 @@ const docs=[
 ];
 let category='all';
 const grid=document.getElementById('grid'),search=document.getElementById('search'),modal=document.getElementById('modal');
-function render(){const q=search.value.trim().toLowerCase();grid.innerHTML='';docs.filter(d=>(category==='all'||d.cat===category)&&(!q||(d.title+d.desc+d.body).toLowerCase().includes(q))).forEach(d=>{const b=document.createElement('button');b.className='paper';b.innerHTML='<span class="type">'+d.cat+'</span><h2>'+d.title+'</h2><p>'+d.desc+'</p><div class="date">'+d.date+'</div>';b.addEventListener('click',()=>openDoc(d));grid.appendChild(b)});if(!grid.children.length)grid.textContent='검색 결과가 없습니다.'}
+function render(){const q=search.value.trim().toLowerCase();grid.innerHTML='';docs.filter(d=>(category==='all'||d.cat===category)&&(!q||(d.title+d.desc+d.body).toLowerCase().includes(q))).forEach(d=>{const b=document.createElement('button');b.className='paper';b.innerHTML='<span class="type">ДОКУМЕНТ · '+String(d.cat).toUpperCase()+'</span><h2>'+d.title+'</h2><p>'+d.desc+'</p><div class="date">'+d.date+'</div>';b.addEventListener('click',()=>openDoc(d));grid.appendChild(b)});if(!grid.children.length)grid.textContent='검색 결과가 없습니다.'}
 function openDoc(d){document.getElementById('mtype').textContent=d.cat;document.getElementById('mtitle').textContent=d.title;document.getElementById('mdate').textContent=d.date;document.getElementById('mbody').textContent=d.body;modal.classList.add('show')}
 function closeDoc(){modal.classList.remove('show')}
 document.getElementById('tabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;category=e.target.dataset.cat;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b===e.target));render()});
