@@ -26,3 +26,24 @@ header>*{position:relative;z-index:1}
  .paper{opacity:1;translate:none}
  .sheet{transform:none;opacity:1}
 }
+/* Expanded political-personnel reading room */
+.people-room{margin:28px 0 26px;padding:20px 0 23px;border-top:6px double #403324;border-bottom:6px double #403324;position:relative}
+.people-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:0 3px 16px;border-bottom:1px solid #a18d69}
+.people-kicker{font:700 10px Georgia,serif;letter-spacing:.2em;color:#8d3028}
+.people-heading h2{font:900 clamp(25px,4vw,36px)/1.15 Georgia,'Nanum Myeongjo',serif;margin:8px 0;color:#261e15}
+.people-heading p{max-width:690px;margin:0;color:#63553f;font:13px/1.8 Georgia,'Nanum Myeongjo',serif}
+.people-stamp{flex:none;border:2px solid #8d3028;color:#8d3028;padding:8px 10px;font:700 10px Georgia,serif;letter-spacing:.08em;transform:rotate(-3deg)}
+.people-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:14px;border-top:1px solid #b8a47e;border-bottom:1px solid #b8a47e}
+.person-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:228px;padding:15px 13px 14px;background:linear-gradient(145deg,#f5ecd9,#e9ddc3);border:0;border-right:1px solid #c4b18c;color:#2d241a;font:inherit;cursor:pointer;transition:background .2s,transform .2s}
+.person-card:last-child{border-right:0}
+.person-card:hover{background:#e4d5b5;transform:translateY(-3px)}
+.person-index{font:700 8px Georgia,serif;letter-spacing:.12em;color:#8d3028}
+.person-seal{display:grid;place-items:center;width:48px;height:48px;margin:13px 0 12px;border:1px solid #9c8966;border-radius:50%;outline:1px solid #c9b791;outline-offset:3px;color:#655238;background:radial-gradient(circle,#f8efd9 0 45%,#e2d2ae 47% 100%);font:700 19px Georgia,serif}
+.person-role{font-size:10px;color:#8d3028;line-height:1.5}
+.person-name{font:800 17px/1.35 Georgia,'Nanum Myeongjo',serif;margin:6px 0 8px;overflow-wrap:anywhere}
+.person-desc{font:11px/1.7 Georgia,'Nanum Myeongjo',serif;color:#62543e}
+.person-link{margin-top:auto;padding-top:13px;font:700 9px Georgia,serif;letter-spacing:.08em;color:#8d3028}
+.person-card:focus-visible{outline:3px solid #8d3028;outline-offset:-4px;z-index:2}
+@media(max-width:900px){.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.person-card:nth-child(3){border-right:0}.person-card:nth-child(n+4){border-top:1px solid #c4b18c}}
+@media(max-width:560px){.people-heading{align-items:flex-start;flex-direction:column}.people-stamp{align-self:flex-end}.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.person-card{min-height:218px}.person-card:nth-child(3){border-right:1px solid #c4b18c}.person-card:nth-child(2n){border-right:0}.person-card:nth-child(n+3){border-top:1px solid #c4b18c}}
+@media(prefers-reduced-motion:reduce){.person-card{transition:none}}
