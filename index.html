@@ -238,6 +238,7 @@ footer{max-width:1160px;margin:0 auto 20px;background:#e5d8bc;border:1px solid #
 .news-thumb.art-aerial,.modal-photo.art-aerial{background-image:linear-gradient(0deg,#17120d55,transparent 45%),url('https://commons.wikimedia.org/wiki/Special:FilePath/BASA-746K-1-84-13_central_Sofia_from_the_air_1930s.jpg?width=1200')!important}
 
 </style>
+<link rel="stylesheet" href="sofia-motion.css?v=1">
 </head>
 <body>
 <header><div class="kicker">ЦАРСТВО БЪЛГАРИЯ · СОФИЯ · 1936</div><h1>Софийски архив</h1><p id="siteSubtitle">소피아 시민 기록 보관소</p><p id="strapline">신문 · 잡지 자료실 · 시민 인쇄물 보존실</p></header>
@@ -388,4 +389,4 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 search.addEventListener('input',render);$('sort').addEventListener('change',render);$('close').addEventListener('click',closeDoc);$('print').addEventListener('click',()=>window.print());modal.addEventListener('click',e=>{if(e.target===modal)closeDoc()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeDoc()});
 $('frontOpen').addEventListener('click',()=>openDoc(featuredNews,$('frontOpen')));
 applyLanguage();
-</script></body></html>
+</script><script src="sofia-motion.js?v=1" defer></script></body></html>
