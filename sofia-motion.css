@@ -1,0 +1,28 @@
+/* Sofia archive motion layer — restrained 1930s print-room atmosphere */
+:root{--sofia-motion-ease:cubic-bezier(.2,.72,.2,1)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+header{isolation:isolate}
+header:before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:-38%;width:26%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,250,225,.3),rgba(141,48,40,.07),transparent);transform:skewX(-13deg);animation:sofiaPressSweep 2.4s .35s var(--sofia-motion-ease) both}
+header>*{position:relative;z-index:1}
+@keyframes sofiaPressSweep{0%{left:-38%;opacity:0}18%{opacity:.8}100%{left:125%;opacity:0}}
+.paper{opacity:0;translate:0 15px;transition:opacity .55s var(--sofia-motion-ease),translate .65s var(--sofia-motion-ease),transform .2s ease,box-shadow .2s ease}
+.paper.is-visible{opacity:1;translate:0 0}
+.paper:hover{box-shadow:5px 8px 0 #33291d25,0 12px 24px #241b102b}
+.paper:focus-visible,.tabs button:focus-visible,.close:focus-visible,.toolbar select:focus-visible,.search:focus-visible{outline:3px solid #8d3028;outline-offset:3px}
+.news-thumb{overflow:hidden}
+.news-thumb:after{content:"";display:block;width:34%;height:150%;margin-left:-45%;margin-top:-12%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(18deg);transition:margin-left .9s var(--sofia-motion-ease)}
+.paper:hover .news-thumb:after{margin-left:125%}
+.modal{overscroll-behavior:contain;backdrop-filter:blur(2px);opacity:0;transition:opacity .22s ease}
+.modal.show{opacity:1}
+.sheet{transform-origin:50% 0;transform:perspective(1100px) rotateX(-5deg) translateY(16px) scale(.985);opacity:.7;transition:transform .48s var(--sofia-motion-ease),opacity .35s ease}
+.sheet.unfolded{transform:perspective(1100px) rotateX(0) translateY(0) scale(1);opacity:1}
+.close{transition:background .18s,color .18s,transform .18s}
+.close:hover{background:#493b2b;color:#f1e5c9;transform:translateY(-1px)}
+@media(max-width:650px){.paper{translate:0 9px}.sheet{max-height:92dvh}.modal{padding:10px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .paper{opacity:1;translate:none}
+ .sheet{transform:none;opacity:1}
+}
